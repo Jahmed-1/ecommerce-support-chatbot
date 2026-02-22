@@ -1,0 +1,180 @@
+{
+  "meta": {
+    "domain": "e-commerce",
+    "language": "en",
+    "order_id_format": "ORD12345",
+    "return_policy_days": 14
+  },
+  "intents": [
+    {
+      "tag": "greeting",
+      "priority": 1,
+      "patterns": ["hi", "hello", "hey", "good morning", "good evening"],
+      "responses": [
+        "Hi! I’m your support assistant. How can I help today?",
+        "Hello! What can I help you with—order, refund, delivery, or account?"
+      ]
+    },
+    {
+      "tag": "order_status",
+      "priority": 5,
+      "patterns": [
+        "where is my order",
+        "track my order",
+        "order status",
+        "track order",
+        "my order is late",
+        "can you check my order"
+      ],
+      "required_entities": ["order_id"],
+      "regex": {
+        "order_id": ["\\b(ORD\\d{5,8})\\b"]
+      },
+      "responses": [
+        "Sure — please share your order ID (example: ORD12345).",
+        "I can help track it. What’s your order ID (e.g., ORD12345)?"
+      ]
+    },
+    {
+      "tag": "cancel_order",
+      "priority": 5,
+      "patterns": [
+        "cancel my order",
+        "i want to cancel my order",
+        "cancel order",
+        "stop my order",
+        "can i cancel"
+      ],
+      "required_entities": ["order_id"],
+      "regex": {
+        "order_id": ["\\b(ORD\\d{5,8})\\b"]
+      },
+      "responses": [
+        "I can help cancel it. Please share your order ID (e.g., ORD12345).",
+        "Sure — what’s the order ID you want to cancel (example: ORD12345)?"
+      ]
+    },
+    {
+      "tag": "refund_return",
+      "priority": 4,
+      "patterns": [
+        "refund",
+        "return my order",
+        "money back",
+        "return policy",
+        "i want to return",
+        "how can i return"
+      ],
+      "required_entities": ["order_id"],
+      "regex": {
+        "order_id": ["\\b(ORD\\d{5,8})\\b"]
+      },
+      "responses": [
+        "I can help with a return/refund. Please share your order ID (e.g., ORD12345).",
+        "Sure — send your order ID (example: ORD12345). Returns are allowed within 14 days."
+      ]
+    },
+    {
+      "tag": "delivery_issue",
+      "priority": 4,
+      "patterns": [
+        "delivery problem",
+        "not delivered",
+        "package missing",
+        "delayed delivery",
+        "delivery failed",
+        "wrong address",
+        "damaged package"
+      ],
+      "required_entities": ["order_id"],
+      "regex": {
+        "order_id": ["\\b(ORD\\d{5,8})\\b"]
+      },
+      "responses": [
+        "Sorry about that. Please share your order ID (e.g., ORD12345) so I can check the delivery issue.",
+        "I can help. What’s your order ID (example: ORD12345)?"
+      ]
+    },
+    {
+      "tag": "payment_issue",
+      "priority": 4,
+      "patterns": [
+        "payment failed",
+        "card declined",
+        "charged twice",
+        "double charged",
+        "payment issue",
+        "transaction failed"
+      ],
+      "required_entities": ["email"],
+      "regex": {
+        "email": ["\\b([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,})\\b"]
+      },
+      "responses": [
+        "I can help with payment issues. Please share the email used at checkout.",
+        "Sorry to hear that. What email did you use for the payment?"
+      ]
+    },
+    {
+      "tag": "account_login",
+      "priority": 3,
+      "patterns": [
+        "can't log in",
+        "cannot login",
+        "forgot password",
+        "reset password",
+        "account access problem",
+        "login issue"
+      ],
+      "required_entities": ["email"],
+      "regex": {
+        "email": ["\\b([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,})\\b"]
+      },
+      "responses": [
+        "No problem — please share your account email and I’ll guide you through password reset.",
+        "Sure. What email is linked to your account?"
+      ]
+    },
+    {
+      "tag": "product_info",
+      "priority": 2,
+      "patterns": [
+        "is this product available",
+        "stock availability",
+        "do you have this in stock",
+        "warranty",
+        "size chart",
+        "product details"
+      ],
+      "responses": [
+        "Sure — tell me the product name (or paste it here) and what detail you need (availability, size, warranty).",
+        "I can help with product info. What’s the product name and your question?"
+      ]
+    },
+    {
+      "tag": "human_handoff",
+      "priority": 10,
+      "patterns": [
+        "human",
+        "agent",
+        "talk to a person",
+        "customer representative",
+        "contact support",
+        "call me"
+      ],
+      "responses": [
+        "Got it — I can connect you to a support agent. Please share your email and order ID if you have one.",
+        "Sure — I’ll escalate this. Share your email and order ID (if applicable)."
+      ]
+    },
+    {
+      "tag": "goodbye",
+      "priority": 1,
+      "patterns": ["bye", "goodbye", "see you", "thanks", "thank you", "that’s all"],
+      "responses": [
+        "You’re welcome! If you need anything else, I’m here.",
+        "Thanks! Have a great day."
+      ]
+    }
+  ]
+}
